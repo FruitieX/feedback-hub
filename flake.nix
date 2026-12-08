@@ -18,6 +18,8 @@
         pname = "feedback-hub"; version = "0.1.0";
         src = pkgs.lib.cleanSourceWith { src = ./.; filter = path: type: !(builtins.elem (baseNameOf path) [ "target" "web" "deploy" "data" ".github" ]); };
         cargoLock.lockFile = ./Cargo.lock;
+        nativeBuildInputs = [ pkgs.pkg-config ];
+        buildInputs = [ pkgs.aws-lc pkgs.sqlite ];
         meta.mainProgram = "feedback-hub";
       };
     in { inherit pkgs web server; };
