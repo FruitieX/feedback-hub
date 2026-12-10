@@ -163,13 +163,19 @@ impl ClientConfig {
                 .with_context(|| format!("reading token file {file}"))?;
             config.token = Some(token.trim().to_string());
         }
+        if config.url.as_deref().is_none_or(str::is_empty) {
+            bail!(
+                "no feedback-hub URL configured; set FEEDBACK_HUB_URL or `url` in {}",
+                config_path().display()
+            );
+        }
         Ok(config)
     }
 
     pub fn url(&self) -> String {
         self.url
             .clone()
-            .unwrap_or_else(|| "https://feedback.fruitiex.org".into())
+            .unwrap_or_default()
             .trim_end_matches('/')
             .to_string()
     }
@@ -211,7 +217,7 @@ mod tests {
     #[test]
     fn example_config_parses() {
         let config: ClientConfig = toml::from_str(include_str!("../config.example.toml")).unwrap();
-        assert_eq!(config.url.as_deref(), Some("https://feedback.fruitiex.org"));
+        assert_eq!(config.url.as_deref(), Some("https://feedback.example.com"));
         assert_eq!(config.worker.default_agent.as_deref(), Some("claude"));
         assert_eq!(config.worker.poll_seconds, Some(10));
         assert_eq!(config.worker.max_parallel, Some(2));

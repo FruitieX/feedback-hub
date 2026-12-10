@@ -40,12 +40,12 @@ mod tests {
             [[apps]]
             id = "homectl"
             repo = "git@github.com:FruitieX/homectl.git"
-            hosts = ["homectl.fruitiex.org"]
+            hosts = ["homectl.example.com"]
             "#,
         )
         .unwrap();
         assert_eq!(apps[0].id, "homectl");
-        assert_eq!(apps[0].hosts, vec!["homectl.fruitiex.org"]);
+        assert_eq!(apps[0].hosts, vec!["homectl.example.com"]);
         assert_eq!(apps[0].checkout, None);
     }
 }
