@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "lucide-react": "1.96.0",
-    "radix-ui": "1.10.0",
+    "radix-ui": "1.10.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   }
